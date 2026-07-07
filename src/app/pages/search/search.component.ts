@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { Component, inject, OnInit} from '@angular/core';
 import { MasterService } from '../../service/master.service';
 import { Observable } from 'rxjs';
@@ -8,7 +8,7 @@ import { RouterLink } from "@angular/router";
 @Component({
   selector: 'app-search',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, DatePipe],
   templateUrl: './search.component.html',
   styleUrl: './search.component.css'
 })

@@ -1,46 +1,55 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { MasterService } from '../../service/master.service'; 
+import { MasterService } from '../../service/master.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-book-tickets',
+  selector: 'app-booking',
   standalone: true,
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './booking.component.html',
   styleUrl: './booking.component.css'
 })
 export class BookingComponent {
-  scheduleId: number=0;
-  scheduleData: any;
-  seatArray: number[]=[];
-  BookedSeatArray: number[]=[];
-  constructor(private activatedroute: ActivatedRoute, private mastersrv:MasterService){
-    this.activatedroute.params.subscribe((res:any)=>{
-      this.scheduleId=res.id;
-      this.getScheduleDataById();
+
+  scheduleId: number = 0;
+  scehduielData: any;
+
+  seatArray: number [] = [];
+  bookedSeatsArray: number []= [];
+
+  userSelectedSeatArray: any []= [];
+
+  constructor(private activatedRouet: ActivatedRoute, private masterSrv: MasterService){
+    this.activatedRouet.params.subscribe((res:any)=>{
+      this.scheduleId = res.id;
+      this.getScehduleDetaislById();
       this.getBookedSeats();
     })
   }
-  getScheduleDataById(){
-    this.mastersrv.getscheduleById(this.scheduleId).subscribe((res:any)=>{
-      this.scheduleData=res;
-      for (let index = 1; index < this.scheduleData.totalSeats; index++) {
-        this.seatArray.push(index);
+
+  getScehduleDetaislById() {
+    this.masterSrv.getScheduleById(this.scheduleId).subscribe((res:any)=>{
+
+      this.scehduielData =  res;
+      for (let index = 1; index <= this.scehduielData.totalSeats; index++) {
+        this.seatArray.push(index) 
       }
     })
   }
-   getBookedSeats(){
-    this.mastersrv.getbookedSeats(this.scheduleId).subscribe((res:any)=>{
-      this.scheduleData=res;
+
+  getBookedSeats() {
+    this.masterSrv.getBookedSeats(this.scheduleId).subscribe((res:any)=>{
+
+      this.bookedSeatsArray =  res; 
     })
   }
 
-  checkIfSeatBooked(seatNo: number) {
+  checkIfSeatBooked(seatNo: number) {  // if number passed is present then index return else -1
     return this.bookedSeatsArray.indexOf(seatNo);
   }
 
   selectSeat(seatNo: number) {
-    debugger;
     const obj = {
       "passengerId": 0,
       "bookingId": 0,
@@ -57,13 +66,12 @@ export class BookingComponent {
   }
 
   bookNow() {
-    debugger;
     if(this.userSelectedSeatArray.length == 0) {
       alert('Please Select Seats n Add Passenger details')
     } else {
       const loggedUSerDat=   localStorage.getItem('redBusUser');
       if(loggedUSerDat) {
-        const loggData =  JSON.parse(loggedUSerDat);
+        const loggData =  JSON.parse(loggedUSerDat); // convert from string
         const obj = {
           "bookingId": 0,
           "custId": loggData.userId,
@@ -84,6 +92,4 @@ export class BookingComponent {
    
    
   }
-}
-
 }
